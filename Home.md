@@ -21,7 +21,7 @@ Nesta documentação, você encontrará:
 
 - 📖 **Guia de instalação**: Como configurar o ArchAppImage no seu sistema.
 
-- ⚙️ **Métodos de criação**: Diferentes abordagens para empacotar seu aplicativo.
+- ⚙️ **Métodos de criação**: Diferentes métodos para empacotar seu aplicativo.
 
 - 🛠️ **Resolução de problemas**: Soluções para erros comuns durante o empacotamento.
 
