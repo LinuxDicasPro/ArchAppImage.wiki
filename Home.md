@@ -4,10 +4,12 @@
 
 <h1 align="center">ArchAppImage</h1>
 
-<h3 align="center">
-  Empacotador de AppImage Baseado no Projeto ArchImage que usa o
-  Conteiner Junest para criar AppImage a partir de pacotes do Arch Linux.
-</h3>
+<p align="center">
+  <strong>
+    Empacotador de AppImage Baseado no Projeto ArchImage que usa o
+    Conteiner Junest para criar AppImage a partir de pacotes do Arch Linux.
+  </strong>
+</p>
 
 ---
 
