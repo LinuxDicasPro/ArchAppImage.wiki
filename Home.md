@@ -11,10 +11,6 @@
   </strong>
 </p>
 
----
-
-## 📜 Descrição
-
 O **ArchAppImage** facilita o empacotamento de programas no no formato **AppImage** usando pacotes 
 do Arch Linux. Ele automatiza a criação de pacotes e melhora a compatibilidade com o sistema, além
 de contar com vários métodos de criação de AppImage e inclusão do **GLibC**.
