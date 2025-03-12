@@ -10,4 +10,4 @@ com a inclusão do **GLibC**.
 -
 -
 -
--
+- [Como Contribuir Com a Wiki do ArchAppImage](https://github.com/LinuxDicasPro/ArchAppImage/wiki/Como-Contribuir-Com-a-Wiki-do-ArchAppImage)
