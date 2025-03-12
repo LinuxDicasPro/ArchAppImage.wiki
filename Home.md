@@ -1,8 +1,4 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/LinuxDicasPro/ArchAppImage/900f4d6f4b356759de5c04d1d5d317eb5f08cb18/logo.png" width="256">
-</p>
-
-<h1 align="center">ArchAppImage</h1>
+# <img src="https://raw.githubusercontent.com/LinuxDicasPro/ArchAppImage/900f4d6f4b356759de5c04d1d5d317eb5f08cb18/logo.png" width="32"> ArchAppImage
 
 O **ArchAppImage** é um empacotador de AppImage Baseado no Projeto ArchImage que usa o Contêiner Junest 
 para criar AppImage a partir de pacotes do Repositório do Arch Linux.
