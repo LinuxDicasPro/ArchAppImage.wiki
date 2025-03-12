@@ -17,9 +17,9 @@ projeto, usando e-mail ou usando os fóruns e chats oficiais do projeto.
 contribuir e aguarde a resposta e a liberação.
 
 ## 🖥️ Clone a Wiki para Edição Local
-Algumas wikis, como as do GitHub e GitLab, permitem clonagem para edição offline. Para clonar a wiki de um projeto hospedado no GitHub:
+Clone a wiki do projeto localmente dessa forma:
 ```sh
-$ git clone https://github.com/seu-usuario/nome-do-projeto.wiki.git
+$ git clone https://github.com/LinuxDicasPro/ArchAppImage.wiki.git
 $ cd nome-do-projeto.wiki
 ```
 Isso permite que você edite os arquivos localmente usando um editor de texto ou IDE.
