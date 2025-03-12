@@ -1,17 +1,37 @@
+O arquivo **APP-ArchAppImage** em `tools`, pode ser configurado manualmente sem a interface de configuração.
+Para isso, você deve configurar as variáveis a seguir. Mas, primeiro você deve fazer uma cópia do
+script antes de editar. 
 
+```bash
+cd ~/ArchAppImage
+cp -a tools/APP-ArchAppImage ./mousepad-ArchAppImage
+```
 
+Aqui estamos assumindo que você tem o diretório de projetos do AppImage em `~/ArchAppImage`.
+Agora, vamos às configurações:
 
 ```bash
 package_name=  
 ```
+Essa variável é a única que deve ser preenchida obrigatoriamente, que é o nome do pacote.
 
 ```bash
 binary_name=  # opcional  
 ```
+Já essa é para o nome do binário, que pode ser diferente dependendo do programa.
+Se ele não for preenchido, o script fará isso por você em:
+
+```bash
+binary_name="${binary_name:-"$package_name"}"
+```
+Se o `binary_name` não for definido, ele usará o `package_name`.
 
 ```bash
 dependences=  # opcional  
 ```
+Também é opcional, dificilmente pode ser necessário se você subir o nível de busca
+por dependências, a menos que seja uma dependência que a detecção automática
+não foi capaz de encontrar ou você não quer subir muito o nível de dependências.
 
 ---
 
