@@ -57,19 +57,24 @@ Entre eles está o **alsa**, **pulseaudio**, **pipewire** e **jack**.
 ```bash
 level_search_deps=1  # Detectar dependências automaticamente (1 - 2 - 3 ...)  
 ```
-Nessa variável, você define o 
-
+Nessa variável, você define o nível de busca de dependências que será usado pelo comando
+pactree dentro do contêiner. O valor padrão é 1, mas o recomendado é de 2 a 3 níveis ou
+o quanto for preciso.
 
 ```bash
 level_search_add_deps=1  # Detectar dependências adicionais (1 - 2 - 3 ...)  
 ```
-
+Essa já é o nível de busca de dependências dos pacotes adicionados em `dependences=` que
+também são dependências do programa, só que configurado manualmente.
 
 
 ```bash
 mode="default"  # default - container  
 ```
-
+Tipo de AppImage, se vai ser no modo padrão ou no modo de contêiner. O modo padrão é
+recomendado quando o pacote é preparado para ser empacotado em AppImage. E o modo
+contêiner para situações em que não há uma forma efetiva de resolver problemas de
+localização de idioma e imagens.ĺ                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 
 
 
 ```bash
