@@ -9,7 +9,7 @@ cp -a tools/APP-ArchAppImage ./mousepad-ArchAppImage
 
 Aqui estamos assumindo que você tem o diretório de projetos do AppImage em `~/ArchAppImage`.
 
-## Configuração do Pacote e Dependências
+## 📦 Configuração do Pacote e Dependências
 
 Agora, vamos às configurações:
 
@@ -80,7 +80,7 @@ level_search_add_deps=1  # Detectar dependências adicionais (1 - 2 - 3 ...)
 Aqui já é o nível de busca de dependências dos pacotes adicionados em `dependences` que
 também são dependências do programa, só que configurado manualmente.
 
-## Configurações do AppRun
+## ⚙️ Configurações do AppRun
 
 ```bash
 mode="default"  # default - container  
@@ -101,7 +101,7 @@ serve para definir qual AppRun vai ser usado:
   - 1: Vai ser usado o AppRun com o comando bwrap.
   - 2: Vai ser usado o AppRun com o comando proot.
 
-## Auto Integração com o Sistema
+## 🧩 Auto Integração com o Sistema
 
 ```bash
 enable_auto_integration=0  # 0 (false) ou 1 (true)  
@@ -129,7 +129,7 @@ autostart_parms=  # opcional
 Alguns programas contam com parâmetros para a auto inicialização e que podem ser definidos
 nessa variável para que o AppRun os adicionem durante a integração. 
 
-## Configuração de um Ambiente Personalizado
+## 🛠️ Configuração de um Ambiente Personalizado
 
 ```bash
 bootstrap_type=               # vazio (default) - multilib - chaotic - archlinuxcn - aur  
@@ -180,7 +180,7 @@ conteiner_rootfs="$CWD/arch${custom_conteiner_name:-${bootstrap_type:+"_$bootstr
 O recomendado é que você use um nome customizado e vai ativando o que você precisa ou então
 escolher um dos modos se não precisar usar outras combinações.
 
-## Arquivo Desktop e Ícone Personalizados
+## 🎨 Arquivo Desktop e Ícone Personalizados
 
 ```bash
 use_desktop_file=  # opcional - "$CWD/usr/share/applications/desktopfile.desktop"  
@@ -192,7 +192,7 @@ Essa parte da configuração só será definida se você precisar definir um arq
 pacote. Geralmente, a detecção desses arquivos é automática e se não for encontrado
 automaticamente, será gerado um arquivo desktop no lugar e baixado um ícone alternativo.
 
-## Configurando um arquivo `junest-x86_64.tar.gz` localmente
+## 📂 Configurando um arquivo `junest-x86_64.tar.gz` localmente
 
 ```bash
 use_local_junest_bootstrap=0  # 0 (false) ou 1 (true) - opcional  
@@ -214,7 +214,7 @@ criar os ambientes para criar os AppImages, mas também o pacote ficará desatua
 o script não tem opções para verificar isso. Para atualizá-lo, você deve remover o arquivo
 desatualizado para que o script possa baixar uma nova versão atualizada.
 
-## Configurações Adicionais de Ferramentas de Compilação e Configurações
+## 🧰 Configurações Adicionais de Ferramentas de Compilação e Configurações
 
 ```bash
 add_basic_stuff=  # opcional  
@@ -230,7 +230,7 @@ Já nessa parte, é adicionado apenas ferramentas específicas para compilação
 são incluídas no AppImage. Você pode precisar dessa configuração apenas se tiver criando um 
 AppImage de um pacote que precisa ser compilado do AUR.
 
-# Configuração dos Arquivos que Serão Salvos ou Removidos
+# 🗃️ Configuração dos Arquivos que Serão Salvos ou Removidos
 
 ```bash
 bin_saved=    # opcional - "bin1 bin2 bin3"  
@@ -256,7 +256,7 @@ listar os pacotes a serem copiados com exceção dos arquivos descritos para rem
 a cópia apenas dos arquivos que serão úteis para o AppImage. Ou seja, os arquivos e diretórios
 configurados aqui não serão copiados para o **AppDir**.
 
-# Otimizações e Criação do AppImage
+# 🚀 Otimizações e Criação do AppImage
 
 ```bash
 config_all_locales=0  # modo container: 0 (false) - 1 (true) - 2 (autodetect)  
