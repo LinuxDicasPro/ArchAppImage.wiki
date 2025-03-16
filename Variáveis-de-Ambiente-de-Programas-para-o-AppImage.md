@@ -25,3 +25,18 @@ export GIMP3_DATADIR="${APPDIR}/usr/share/gimp/3.0"
 export GIMP3_LOCALEDIR="${APPDIR}/usr/share/locale"
 export GIMP3_SYSCONFDIR="${APPDIR}/usr/etc/gimp/3.0"
 ```
+
+### 🎥 OBS Studio
+
+```bash
+export OBS_PLUGINS_PATH="${APPDIR}/usr/lib/obs-plugins"
+export OBS_PLUGINS_DATA_PATH="${APPDIR}/usr/share/obs/obs-plugins"
+export VST_PATH="${APPDIR}/usr/lib/vst"
+```
+
+### 🎬 VLC
+
+```bash
+export VLC_DATA_PATH="${APPDIR}/usr/share/vlc"
+export VLC_PLUGIN_PATH="${APPDIR}/usr/lib/vlc/plugins"
+```
