@@ -9,7 +9,7 @@ export AUDACITY_MODULES_PATH="${AUDACITY_MODULES_PATH}:${APPDIR}/lib/modules"
 export UBUNTU_MENUPROXY=0
 ```
 
-### Gimp 2 e 3
+### 🎨 Gimp 2 e 3
 
 ```bash
 export BABL_PATH="${APPDIR}/usr/lib/babl-0.1"
