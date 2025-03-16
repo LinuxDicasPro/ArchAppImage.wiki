@@ -9,5 +9,19 @@ export AUDACITY_MODULES_PATH="${AUDACITY_MODULES_PATH}:${APPDIR}/lib/modules"
 export UBUNTU_MENUPROXY=0
 ```
 
-### Gimp
+### Gimp 2 e 3
 
+```bash
+export BABL_PATH="${APPDIR}/usr/lib/babl-0.1"
+export GEGL_PATH="${APPDIR}/usr/lib/gegl-0.4"
+
+export GIMP2_PLUGINDIR="${APPDIR}/usr/lib/gimp/2.0"
+export GIMP2_DATADIR="${APPDIR}/usr/share/gimp/2.0"
+export GIMP2_LOCALEDIR="${APPDIR}/usr/share/locale"
+export GIMP2_SYSCONFDIR="${APPDIR}/usr/etc/gimp/2.0"
+
+export GIMP3_PLUGINDIR="${APPDIR}/usr/lib/gimp/3.0"
+export GIMP3_DATADIR="${APPDIR}/usr/share/gimp/3.0"
+export GIMP3_LOCALEDIR="${APPDIR}/usr/share/locale"
+export GIMP3_SYSCONFDIR="${APPDIR}/usr/etc/gimp/3.0"
+```
