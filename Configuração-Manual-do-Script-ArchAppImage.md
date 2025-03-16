@@ -1,6 +1,6 @@
-O arquivo **APP-ArchAppImage** em `tools`, pode ser configurado manualmente sem a interface de configuração.
-Para isso, você deve configurar as variáveis a seguir. Mas, primeiro você deve fazer uma cópia do
-script antes de editar. 
+O arquivo **APP-ArchAppImage** em `tools`, pode ser configurado manualmente sem a interface 
+de configuração. Para isso, você deve configurar as variáveis a seguir. Mas, primeiro você 
+deve fazer uma cópia do script antes de editar. 
 
 ```bash
 cd ~/ArchAppImage
@@ -8,27 +8,34 @@ cp -a tools/APP-ArchAppImage ./mousepad-ArchAppImage
 ```
 
 Aqui estamos assumindo que você tem o diretório de projetos do AppImage em `~/ArchAppImage`.
+
+## Configuração do Pacote e Dependências
+
 Agora, vamos às configurações:
 
 ```bash
 package_name=  
 ```
+
 Essa variável é a única que deve ser preenchida obrigatoriamente, que é o nome do pacote.
 
 ```bash
 binary_name=  # opcional  
 ```
+
 Já essa é para o nome do binário, que pode ser diferente dependendo do programa.
 Se ele não for preenchido, o script fará isso por você em:
 
 ```bash
 binary_name="${binary_name:-"$package_name"}"
 ```
+
 Se o `binary_name` não for definido, ele usará o `package_name`.
 
 ```bash
 dependences=  # opcional  
 ```
+
 Também é opcional, dificilmente pode ser necessário se você subir o nível de busca
 por dependências, a menos que seja uma dependência dinâmica, opcional ou uma que
 a detecção automática não foi capaz de encontrar ou também se você não quer subir
@@ -38,6 +45,7 @@ muito o nível de busca por dependências.
 use_font="noto-fonts"
 # use_font="gnu-free-fonts"
 ```
+
 Aqui geralmente você não mexe, a menos que você tenha preferência por uma fonte para
 testar os programas ou quer testar um programa usando uma fonte específica. Essa configuração
 não terá nenhum impacto na criação do AppImage, pois geralmente é usado a fonte do sistema
@@ -46,18 +54,21 @@ como opção de fonte para o AppImage.
 ```bash
 use_lib_browser_launcher=0  # 0 (false) ou 1 (true)  
 ```
+
 Essa configuração serve para ativar a inclusão de bibliotecas e arquivos necessários para 
 iniciar o navegador padrão.
 
 ```bash
 use_lib_audio_keywords=0    # 0 (false) ou 1 (true)  
 ```
+
 E essa configuração é para incorporar ao AppImage o backend de áudio.
 Entre eles está o **alsa**, **pulseaudio**, **pipewire** e **jack**.
 
 ```bash
 level_search_deps=1  # Detectar dependências automaticamente (1 - 2 - 3 ...)  
 ```
+
 Nessa configuração, você define o nível de busca de dependências que será usado pelo comando
 pactree dentro do contêiner. O valor padrão é 1, mas o recomendado é de 2 a 3 níveis ou
 o quanto for preciso.
@@ -65,13 +76,16 @@ o quanto for preciso.
 ```bash
 level_search_add_deps=1  # Detectar dependências adicionais (1 - 2 - 3 ...)  
 ```
+
 Aqui já é o nível de busca de dependências dos pacotes adicionados em `dependences` que
 também são dependências do programa, só que configurado manualmente.
 
+## Configurações do AppRun
 
 ```bash
 mode="default"  # default - container  
 ```
+
 Tipo de AppImage, se vai ser no modo padrão ou no modo de contêiner. O modo padrão é
 recomendado quando o pacote é preparado para ser empacotado em AppImage. E o modo
 contêiner para situações em que não há uma forma efetiva de resolver problemas de
@@ -80,15 +94,19 @@ localização de idioma e imagens.
 ```bash
 use_apprun_bwrap=0  # modo container: 0 (false) - 1 (true) - 2 (proot)  
 ```
+
 Variável que só vai ser configurada se o modo de contêiner for configurado. Ele
 serve para definir qual AppRun vai ser usado:
   - 0: Vai ser usado o AppRun com o junest.
   - 1: Vai ser usado o AppRun com o comando bwrap.
   - 2: Vai ser usado o AppRun com o comando proot.
 
+## Auto Integração com o Sistema
+
 ```bash
 enable_auto_integration=0  # 0 (false) ou 1 (true)  
 ```
+
 Útil para quem quer trabalhar com AppImage que faz a integração automática com a
 área de trabalho. Isso altera a variável `AUTO_INTEGRATION` no AppRun. Assim, toda
 vez que o AppImage inicia, ele vai verificar se ele já está integrado no sistema e
@@ -97,6 +115,7 @@ se não estiver integrado, será feita a autointegração.
 ```bash
 enable_auto_integration_autostart=0  # 0 (false) ou 1 (true)  
 ```
+
 Você também pode configurar o AppImage de programas como por exemplo Telegram e Discord,
 para iniciarem na inicialização do sistema automaticamente usando essa opção. Isso
 altera a variável `AUTOSTART` no AppRun e dessa forma é feita a verificação se o arquivo
@@ -106,12 +125,16 @@ ao iniciar a sessão do usuário.
 ```bash
 autostart_parms=  # opcional  
 ```
+
 Alguns programas contam com parâmetros para a auto inicialização e que podem ser definidos
 nessa variável para que o AppRun os adicionem durante a integração. 
+
+## Configuração de um Ambiente Personalizado
 
 ```bash
 bootstrap_type=               # vazio (default) - multilib - chaotic - archlinuxcn - aur  
 ```
+
 Essa parte requer um pouco mais de atenção. Por padrão, o ArchAppImage vai usam o mesmo
 contêiner para empacotar vários programas em AppImage. Mas, é possível fazer uma separação.
 Você pode configurar um contêiner para o multilib, para outros repositórios diferentes e
@@ -126,6 +149,7 @@ isso, deixe essa variável inalterado e use as opções a seguir.
 ```bash
 custom_conteiner_name=  # opcional  
 ```
+
 Essa configuração tem vários objetivos:
   - Isolar o empacotamento de um programa;
   - Criar um ambiente personalizado para empacotar os programas.
@@ -139,6 +163,7 @@ enable_chaoticaur=0   # 0 (false) ou 1 (true)
 enable_archlinuxcn=0  # 0 (false) ou 1 (true)  
 enable_build_aur=0    # 0 (false) ou 1 (true)  
 ```
+
 Você pode ativar qualquer um deles ou todos eles, o que você precisar para o contêiner
 dedicado ao programa você pode ativar.
 
@@ -146,23 +171,36 @@ Supondo que a variável `custom_conteiner_name` tenha recebido o valor `exemplo`
 do contêiner será `arch_exemplo_botstrap`. Se o `bootstrap_type` for definido, a
 configuração será aplicável, mas o nome será o de `custom_conteiner_name` que tem
 prioridade para a nomenclatura do contêiner conforme vista a seguir:
+
 ```bash
 custom_conteiner_name="${custom_conteiner_name:+"_$custom_conteiner_name"}"
 conteiner_rootfs="$CWD/arch${custom_conteiner_name:-${bootstrap_type:+"_$bootstrap_type"}}_bootstrap"
 ```
 
+O recomendado é que você use um nome customizado e vai ativando o que você precisa ou então
+escolher um dos modos se não precisar usar outras combinações.
+
+## Arquivo Desktop e Ícone Personalizados
 
 ```bash
 use_desktop_file=  # opcional - "$CWD/usr/share/applications/desktopfile.desktop"  
 use_icon_file=     # opcional - "$CWD/usr/share/pixmaps/icon.png"  
 ```
 
+Essa parte da configuração só será definida se você precisar definir um arquivo desktop e um
+ícone manualmente ou se quiser usar um ícone ou um arquivo desktop diferente do fornecido pelo
+pacote. Geralmente, a detecção desses arquivos é automática e se não for encontrado
+automaticamente, será gerado um arquivo desktop no lugar e baixado um ícone alternativo.
+
+## Configurando um arquivo `junest-x86_64.tar.gz` localmente
 
 ```bash
 use_local_junest_bootstrap=0  # 0 (false) ou 1 (true) - opcional  
 ```
 
-
+Esse você vai usar se você tiver um arquivo `junest-x86_64.tar.gz` localmente e que deve estar
+no diretório `tools` junto ao script que vai gerar o AppImage. Assumindo que o projeto esteja no
+diretório `~/ArchAppImage` então o arquivo deverá estar em `~/ArchAppImage/tools`.
 
 ```bash
 junest_link=  # opcional
@@ -170,100 +208,124 @@ junest_link=  # opcional
 # junest_link="https://github.com/ivan-hc/junest/releases/download/continuous/junest-x86_64.tar.gz"
 ```
 
+Após ativar a opção para usar o `junest-x86_64.tar.gz` localmente, você pode usar um link para
+baixar o arquivo caso você não tenha um disponível. Isso pode ser útil para ganhar tempo para
+criar os ambientes para criar os AppImages, mas também o pacote ficará desatualizado com o tempo e
+o script não tem opções para verificar isso. Para atualizá-lo, você deve remover o arquivo
+desatualizado para que o script possa baixar uma nova versão atualizada.
 
+## Configurações Adicionais de Ferramentas de Compilação e Configurações
 
 ```bash
 add_basic_stuff=  # opcional  
 ```
-
-
+Essa configuração serve para adicionar ferramentas básicas ou essenciais para qualquer AppImage,
+principalmente se você está criando um AppImage usando as configurações de contêiner.
 
 ```bash
 add_compilers=    # opcional - para aur  
 ```
 
+Já nessa parte, é adicionado apenas ferramentas específicas para compilação e que geralmente não
+são incluídas no AppImage. Você pode precisar dessa configuração apenas se tiver criando um 
+AppImage de um pacote que precisa ser compilado do AUR.
 
+# Configuração dos Arquivos que Serão Salvos ou Removidos
 
 ```bash
 bin_saved=    # opcional - "bin1 bin2 bin3"  
-```
-
-
-
-```bash
 share_saved=  # opcional - "share1 share2 share3"  
-```
-
-
-
-```bash
 lib_saved=    # opcional - "lib1 lib2.so prefixlib"  
 ```
 
-
+Essa parte é útil caso seja necessário salvar alguma biblioteca, binário ou algum diretório em
+share. Isso, aumentará o tamanho final do AppImage, mas pode ser necessário para garantir que o
+AppImage vai funcionar perfeitamente. Os arquivos e diretórios configurados aqui, serão
+copiados separadamente e incluídos no **AppDir** do projeto. 
 
 ```bash
 remove_others_share_bloatwares=  # opcional - "dir1|dir2|dir3"  
-```
-
-
-
-```bash
 remove_others_libs_bloatwares=   # opcional - "dir1|dir2|lib1"  
-```
-
-
-
-```bash
 remove_others_bins_bloatwares=   # opcional - "bin1|bin2|bin3"  
-```
-
-
-
-```bash
 remove_others_etc_bloatwares=    # opcional - "dir1|dir2|file"  
 ```
 
+Agora, para a remoção de **bloatwares**, a sintaxe é diferente, pois o método para a remoção desses
+arquivos funciona de uma forma diferente do método para salvar os arquivos. O método consiste
+listar os pacotes a serem copiados com exceção dos arquivos descritos para remoção, garantindo
+a cópia apenas dos arquivos que serão úteis para o AppImage. Ou seja, os arquivos e diretórios
+configurados aqui não serão copiados para o **AppDir**.
 
+# Otimizações e Criação do AppImage
 
 ```bash
 config_all_locales=0  # modo container: 0 (false) - 1 (true) - 2 (autodetect)  
 ```
 
-
+Essa Configuração pode ser vista como um último recurso para garantir o reconhecimento correto
+do idioma e as vezes pode ser o único jeito de fazer o idioma funcionar. Entretanto, esse processo
+leva muito tempo. Como alternativa, tem o modo automático que ativa o idioma conforme os idiomas
+disponíveis do programa, mas essa opção é compatível apenas com programas que usam **GTK**.
 
 ```bash
 noupdate=0           # 0 (false) ou 1 (true)  
 ```
 
-
+Nessa parte geralmente você não mexe, a menos que queira ganhar tempo. Essa configuração serve para
+não verificar as atualizações dos pacotes após a criação do contêiner. A ideia é ir empacotando o
+AppImage conforme os pacotes vão atualizando. Então essa opção só vai fazer sentido nos testes
+durante a configuração do script até conseguir fazer o programa funcionar perfeitamente. Depois disso,
+a variável deve ser redefinida para `0` novamente.  
 
 ```bash
 no_save_bins=0       # 0 (false) ou 1 (true)  
 ```
 
+Essa configuração serve para remover os binários desnecessários para o funcionamento do AppImage
+apenas no momento da criação do AppImage. Antes disso, tem alguns binários que são executados na
+etapa de configuração do AppDir. Por isso, são removidos só durante o empacotamento. 
 
+O que será mantido durante a criação do AppImage, o arquivo binário do pragrama e os binários
+definidos em `bin_saved`.
 
 ```bash
 use_ldd_search=0     # 0 (false) ou 1 (true)  
 ```
 
-
+Esse é um apoio extra para otimizar a busca por dependências de arquivos binários. Não funcionará
+para scripts ou executáveis não dinâmicos. Isso pode reduzir o tamanho do AppImage final reduzindo 
+o nível de busca por dependências nas configurações acima. 
 
 ```bash
 check_rm_python=0    # 0 (false) ou 1 (true)  
 ```
 
-
+Útil principalmente para o modo `default`. Serve para verificar vestígios do python no **AppDir**
+e decidir com base na presença de algum binário de `python`, se o diretório python em `/usr/lib`
+vai ser removido ou não. Mesmo se o pacote não dependa do python, eventualmente algum recurso 
+relacionado pode ser copiado sem necessidade alguma. Essa opção já remove também as variáveis do 
+python no **AppRun**.
 
 ```bash
 recreate_appdir=0    # 0 (false) ou 1 (true)  
 ```
 
-
+Essa configuração serve para recriar o **AppDir** toda vez que o script é executado. Geralmente
+não há a necessidade de ativar essa opção a menos que você queira se certificar de que o **AppDir**
+vai ser gerado corretamente ao executar o script. Como é um processo que demanda mais tempo,
+essa configuração deve ser redefinida após os testes. 
 
 ```bash
 create_appimage=0    # 0 (false) ou 1 (true)  
 ```
 
+Sim, essa opção é desativada por padrão, porque não faz sentido criar o AppImage sem saber se
+o programa vai funcionar ou não. O processo de empacotamento demanda bastante tempo e se após
+o empacotamento o AppImage não funcionar você terá que fazer os ajustes e empacotar de novo, o
+que significa ter que fazer isso até o AppImage funcionar e que provavelmente nunca será de
+primeira. Assim, você terá que esperar muito tempo para saber se o AppImage funcionou. Então,
+ao invés de testar o AppImage, você testa o **AppRun** dentro do **AppDir** e só depois que tudo
+estiver funcionando perfeitamente aí sim você ativa o empacotamento em AppImage.
 
+Preferencialmente essa configuração deve ser mantida após a criação do AppImage porque agora
+sim faz sentido criar o AppImage imediatamente, pois tudo está funcionando perfeitamente.
