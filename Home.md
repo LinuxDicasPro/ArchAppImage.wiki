@@ -6,5 +6,5 @@ de programas em AppImage utilizando um contêiner do Arch Linux, além de automa
 e melhorar a compatibilidade com o sistema, contando com vários métodos de empacotamento de AppImage
 com a inclusão do **GLibC**.
 
--[Configuração Manual do Script ArchAppImage](https://github.com/LinuxDicasPro/ArchAppImage/wiki/Configura%C3%A7%C3%A3o-Manual-do-Script-ArchAppImage)
+- [Configuração Manual do Script ArchAppImage](https://github.com/LinuxDicasPro/ArchAppImage/wiki/Configura%C3%A7%C3%A3o-Manual-do-Script-ArchAppImage)
 - [Como Contribuir Com a Wiki do ArchAppImage](https://github.com/LinuxDicasPro/ArchAppImage/wiki/Como-Contribuir-Com-a-Wiki-do-ArchAppImage)
