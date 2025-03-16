@@ -12,4 +12,4 @@ com a inclusão do **GLibC**.
 
 Links Externos:
 - [Documentação Oficial do AppImage](https://docs.appimage.org/)
-- [Modo Portátil](https://docs.appimage.org/user-guide/portable-mode.html)
+- [AppImage em Modo Portátil](https://docs.appimage.org/user-guide/portable-mode.html)
