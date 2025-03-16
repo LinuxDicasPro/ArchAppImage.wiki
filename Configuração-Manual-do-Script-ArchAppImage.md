@@ -65,7 +65,7 @@ o quanto for preciso.
 ```bash
 level_search_add_deps=1  # Detectar dependências adicionais (1 - 2 - 3 ...)  
 ```
-Aqui já é o nível de busca de dependências dos pacotes adicionados em `dependences=` que
+Aqui já é o nível de busca de dependências dos pacotes adicionados em `dependences` que
 também são dependências do programa, só que configurado manualmente.
 
 
@@ -130,7 +130,8 @@ Essa configuração tem vários objetivos:
   - Isolar o empacotamento de um programa;
   - Criar um ambiente personalizado para empacotar os programas.
 
-
+Com essa configuração você pode dedicar um contêiner especial para um programa e 
+decidir com as configurações a seguir, o que vai conter nele. Essas são as opções:
 
 ```bash
 enable_multilib=0     # 0 (false) ou 1 (true)  
@@ -138,7 +139,17 @@ enable_chaoticaur=0   # 0 (false) ou 1 (true)
 enable_archlinuxcn=0  # 0 (false) ou 1 (true)  
 enable_build_aur=0    # 0 (false) ou 1 (true)  
 ```
+Você pode ativar qualquer um deles ou todos eles, o que você precisar para o contêiner
+dedicado ao programa você pode ativar.
 
+Supondo que a variável `custom_conteiner_name` tenha recebido o valor `exemplo`, o nome
+do contêiner será `arch_exemplo_botstrap`. Se o `bootstrap_type` for definido, a
+configuração será aplicável, mas o nome será o de `custom_conteiner_name` que tem
+prioridade para a nomenclatura do contêiner conforme vista a seguir:
+```bash
+custom_conteiner_name="${custom_conteiner_name:+"_$custom_conteiner_name"}"
+conteiner_rootfs="$CWD/arch${custom_conteiner_name:-${bootstrap_type:+"_$bootstrap_type"}}_bootstrap"
+```
 
 
 ```bash
