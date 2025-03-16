@@ -230,7 +230,7 @@ Já nessa parte, é adicionado apenas ferramentas específicas para compilação
 são incluídas no AppImage. Você pode precisar dessa configuração apenas se tiver criando um 
 AppImage de um pacote que precisa ser compilado do AUR.
 
-# 🗃️ Configuração dos Arquivos que Serão Salvos ou Removidos
+## 🗃️ Configuração dos Arquivos que Serão Salvos ou Removidos
 
 ```bash
 bin_saved=    # opcional - "bin1 bin2 bin3"  
@@ -256,7 +256,7 @@ listar os pacotes a serem copiados com exceção dos arquivos descritos para rem
 a cópia apenas dos arquivos que serão úteis para o AppImage. Ou seja, os arquivos e diretórios
 configurados aqui não serão copiados para o **AppDir**.
 
-# 🚀 Otimizações e Criação do AppImage
+## 🚀 Otimizações e Criação do AppImage
 
 ```bash
 config_all_locales=0  # modo container: 0 (false) - 1 (true) - 2 (autodetect)  
