@@ -7,4 +7,5 @@ e melhorar a compatibilidade com o sistema, contando com vários métodos de emp
 com a inclusão do **GLibC**.
 
 - [Configuração Manual do Script ArchAppImage](https://github.com/LinuxDicasPro/ArchAppImage/wiki/Configura%C3%A7%C3%A3o-Manual-do-Script-ArchAppImage)
+- [Variáveis de Ambiente de Programas para o AppImage](https://github.com/LinuxDicasPro/ArchAppImage/wiki/Vari%C3%A1veis-de-Ambiente-de-Programas-para-o-AppImage)
 - [Como Contribuir Com a Wiki do ArchAppImage](https://github.com/LinuxDicasPro/ArchAppImage/wiki/Como-Contribuir-Com-a-Wiki-do-ArchAppImage)
