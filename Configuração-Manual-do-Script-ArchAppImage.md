@@ -92,14 +92,15 @@ contêiner para situações em que não há uma forma efetiva de resolver proble
 localização de idioma e imagens.
 
 ```bash
-use_apprun_bwrap=0  # modo container: 0 (false) - 1 (true) - 2 (proot)  
+use_apprun_type=0  # mode conteiner: 0 (junest) - 1 (bwrap) - 2 (proot) - 3 (bwrap_proot_fallback)
 ```
 
 Variável que só vai ser configurada se o modo de contêiner for configurado. Ele
 serve para definir qual AppRun vai ser usado:
-  - 0: Vai ser usado o AppRun com o junest.
+  - 0: Vai ser usado o AppRun com o junest com proot como fallback.
   - 1: Vai ser usado o AppRun com o comando bwrap.
   - 2: Vai ser usado o AppRun com o comando proot.
+  - 3: Vai ser usado o AppRun com o comando bwrap com proot como fallback.
 
 ## 🧩 Auto Integração com o Sistema
 
@@ -131,20 +132,8 @@ nessa variável para que o AppRun os adicionem durante a integração.
 
 ## 🛠️ Configuração de um Ambiente Personalizado
 
-```bash
-bootstrap_type=               # vazio (default) - multilib - chaotic - archlinuxcn - aur  
-```
-
-Essa parte requer um pouco mais de atenção. Por padrão, o ArchAppImage vai usam o mesmo
+Essa parte requer um pouco mais de atenção. Por padrão, o ArchAppImage vai usar o mesmo
 contêiner para empacotar vários programas em AppImage. Mas, é possível fazer uma separação.
-Você pode configurar um contêiner para o multilib, para outros repositórios diferentes e
-um para compilação de pacotes e você pode fazer isso usando essa configuração.
-
-Por padrão, o nome do contêiner é `arch_bootstrap`. Se por exemplo você configurar o
-**multilib**, o nome do contêiner será `arch_multilib_bootstrap`. Agora, se você precisa
-do multilib e do repositório do **ChaoticAUR**, você não vai conseguir configurar por
-aqui, mas é possível ativar nas próximas configurações, embora não recomendado. Para
-isso, deixe essa variável inalterado e use as opções a seguir.
 
 ```bash
 custom_conteiner_name=  # opcional  
@@ -168,17 +157,8 @@ Você pode ativar qualquer um deles ou todos eles, o que você precisar para o c
 dedicado ao programa você pode ativar.
 
 Supondo que a variável `custom_conteiner_name` tenha recebido o valor `exemplo`, o nome
-do contêiner será `arch_exemplo_botstrap`. Se o `bootstrap_type` for definido, a
-configuração será aplicável, mas o nome será o de `custom_conteiner_name` que tem
-prioridade para a nomenclatura do contêiner conforme vista a seguir:
-
-```bash
-custom_conteiner_name="${custom_conteiner_name:+"_$custom_conteiner_name"}"
-conteiner_rootfs="$CWD/arch${custom_conteiner_name:-${bootstrap_type:+"_$bootstrap_type"}}_bootstrap"
-```
-
-O recomendado é que você use um nome customizado e vai ativando o que você precisa ou então
-escolher um dos modos se não precisar usar outras combinações.
+do contêiner será `arch_exemplo_botstrap`. É sempre recomendado é que você use um nome 
+customizado e ative o que você precisa para não poluir muito o contêiner definido por padrão.
 
 ## 🎨 Arquivo Desktop e Ícone Personalizados
 
@@ -214,7 +194,7 @@ criar os ambientes para criar os AppImages, mas também o pacote ficará desatua
 o script não tem opções para verificar isso. Para atualizá-lo, você deve remover o arquivo
 desatualizado para que o script possa baixar uma nova versão atualizada.
 
-## 🧰 Configurações Adicionais de Ferramentas de Compilação e Configurações
+## 🧰 Configurações Adicionais de Ferramentas Essenciais e de Compilação
 
 ```bash
 add_basic_stuff=  # opcional  
