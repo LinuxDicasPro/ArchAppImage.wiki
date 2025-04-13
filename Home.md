@@ -10,18 +10,14 @@ de empacotamento de AppImage com a inclusão do **GLibC**.
 - 📜 [Variáveis de Ambiente de Programas para o AppImage](https://github.com/LinuxDicasPro/ArchAppImage/wiki/Vari%C3%A1veis-de-Ambiente-de-Programas-para-o-AppImage)
 - 📜 [Como Contribuir Com a Wiki do ArchAppImage](https://github.com/LinuxDicasPro/ArchAppImage/wiki/Como-Contribuir-Com-a-Wiki-do-ArchAppImage)
 
----
-
-🔗 **Links Externos**
+### 🔗 Links Externos
 
 Informações úteis sobre o AppImage e configurações extras:
 
 - 📌 [Documentação Oficial do AppImage](https://docs.appimage.org/)
 - 📌 [AppImage em Modo Portátil](https://docs.appimage.org/user-guide/portable-mode.html)
 
----
-
-⚠️ **Solução de Problemas**
+### ⚠️ Solução de Problemas
 
 Existe um documento do Gist que pode ajudar a solucionar alguns problemas durante a criação
 de um AppImage:
