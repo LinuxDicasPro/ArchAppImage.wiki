@@ -43,5 +43,6 @@ export VLC_PLUGIN_PATH="${APPDIR}/usr/lib/vlc/plugins"
 
 ### 🔗 Links Externos
 
+- 📌 [GTK - 4.0: Running and debugging GTK Applications](https://docs.gtk.org/gtk4/running.html#environment-variables)
 - 📌 [Libre Office - Development/Environment variables](https://wiki.documentfoundation.org/Development/Environment_variables)
 - 📌 [MPV - ENVIRONMENT VARIABLES](https://github.com/mpv-player/mpv/blob/master/DOCS/man/mpv.rst#environment-variables)
