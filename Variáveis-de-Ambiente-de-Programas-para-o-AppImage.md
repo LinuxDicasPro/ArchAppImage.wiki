@@ -40,3 +40,8 @@ export VST_PATH="${APPDIR}/usr/lib/vst"
 export VLC_DATA_PATH="${APPDIR}/usr/share/vlc"
 export VLC_PLUGIN_PATH="${APPDIR}/usr/lib/vlc/plugins"
 ```
+
+### 🔗 Links Externos
+
+- 📌 [Libre Office - Development/Environment variables](https://wiki.documentfoundation.org/Development/Environment_variables)
+- 📌 [MPV - ENVIRONMENT VARIABLES](https://github.com/mpv-player/mpv/blob/master/DOCS/man/mpv.rst#environment-variables)
