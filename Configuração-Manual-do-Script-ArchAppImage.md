@@ -20,6 +20,13 @@ package_name=
 Essa variável é a única que deve ser preenchida obrigatoriamente, que é o nome do pacote.
 
 ```bash
+parms=     # optional
+```
+
+Alguns programas podem iniciar com comandos personalizados e podem ser colocados
+nessa configuração.
+
+```bash
 binary_name=  # opcional  
 ```
 
@@ -108,6 +115,15 @@ serve para definir qual AppRun vai ser usado:
   - **1** - Vai ser usado o AppRun com o comando **`bwrap`**;
   - **2** - Vai ser usado o AppRun com o comando **`proot`**;
   - **3** - Vai ser usado o AppRun com o comando **`bwrap`** com **proot** como fallback.
+
+```bash
+use_custom_apprun=    # optional
+```
+
+Aqui você pode configurar um **`AppRun`** customizado para o seu AppImage. O AppRun não
+segue um padrão universal e pode ser necessário uma intervenção manual para que o
+AppImage funcione corretamente. Essa configuração é justamente para apontar para um
+AppRun ajustado manualmente. 
 
 ## 🧩 Auto Integração com o Sistema
 

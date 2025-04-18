@@ -25,5 +25,5 @@ de um AppImage:
 - 📜 [Limitações e Soluções para a Criação de AppImage](https://gist.github.com/LinuxDicasPro/5da0c06a41791f1b6a8c15bbd69d442d)
 
 Na documentação oficial do AppImage, esses documentos podem ajudar:
-   - 📌 [Problemas com Fuse](https://docs.appimage.org/user-guide/troubleshooting/fuse.html)
-   - 📌 [Problemas com Limitação de Namespace](https://docs.appimage.org/user-guide/troubleshooting/electron-sandboxing.html)
+- 📌 [Problemas com Fuse](https://docs.appimage.org/user-guide/troubleshooting/fuse.html)
+- 📌 [Problemas com Limitação de Namespace](https://docs.appimage.org/user-guide/troubleshooting/electron-sandboxing.html)

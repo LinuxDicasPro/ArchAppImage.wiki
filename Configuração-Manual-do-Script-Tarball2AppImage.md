@@ -165,7 +165,7 @@ nessa configuração.
 ## 🚀 Ajustes e Criação do AppImage
 
 ```bash
-dest_dir=  # optional
+appimage_dest_dir=  # optional
 ```
 
 Use essa configuração para definir um destino para a criação do AppImage, que por padrão
@@ -187,7 +187,8 @@ Sim, essa opção é desativada por padrão, porque não faz sentido criar o App
 se o programa vai funcionar ou não. O processo de empacotamento demanda bastante tempo e
 se após o empacotamento o AppImage não funcionar você terá que fazer os ajustes e empacotar
 de novo, o que significa ter que fazer isso até o AppImage funcionar e que provavelmente
-nunca será de primeira. Assim, você terá que esperar muito tempo para saber se o AppImage funcionou. Então, ao invés de testar o AppImage, você testa o **`AppRun`** dentro do
+nunca será de primeira. Assim, você terá que esperar muito tempo para saber se o AppImage
+funcionou. Então, ao invés de testar o AppImage, você testa o **`AppRun`** dentro do
 **`AppDir`** e só depois que tudo estiver funcionando perfeitamente aí sim você ativa o
 empacotamento em AppImage.
 
