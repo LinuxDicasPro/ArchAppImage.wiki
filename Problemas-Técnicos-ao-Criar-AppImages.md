@@ -1,6 +1,6 @@
 Segue uma lista de recomendações ao usar o ArchAppImage
 
-### Junest e BumbbleWrap
+### ⚠️ Junest e BumbbleWrap
 
 - **Podem ocorrer problemas ao executar um AppImage com base Junest usando conta de
 superusuário.** É preciso uma conta de usuário comum para garantir que o AppImage funcione
@@ -26,7 +26,7 @@ os demais casos.
 - **Alguns sistemas podem ter limitação de namespace.** Nesse caso, os AppRuns que usam
 o bwrap já estão preparados para esse problema e usam proot como fallback. 
 
-### UnionFS
+### ⚠️ UnionFS
 
 - Foi encontrados problemas ao executar o **`UnionFS`** em sistemas como o Kubuntu.
 O usuário pode querer usar o UnionFS em um diretório criado em **`/tmp`**, o que é natural.
