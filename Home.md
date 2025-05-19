@@ -9,6 +9,7 @@ de empacotamento de AppImage com a inclusão do **`GLibC`**.
 - 📜 [Configuração Manual do Script ArchAppImage](https://github.com/LinuxDicasPro/ArchAppImage/wiki/Configura%C3%A7%C3%A3o-Manual-do-Script-ArchAppImage)
 - 📜 [Configuração Manual do Script DebAppImage](https://github.com/LinuxDicasPro/ArchAppImage/wiki/Configura%C3%A7%C3%A3o-Manual-do-Script-DebAppImage)
 - 📜 [Configuração Manual do Script Tarball2AppImage](https://github.com/LinuxDicasPro/ArchAppImage/wiki/Configura%C3%A7%C3%A3o-Manual-do-Script-Tarball2AppImage)
+- 📜 [Projetos Associados ao ArchAppImage](https://github.com/LinuxDicasPro/ArchAppImage/wiki/Projetos-Associados-ao-Projeto)
 - 📜 [Variáveis de Ambiente de Programas para o AppImage](https://github.com/LinuxDicasPro/ArchAppImage/wiki/Vari%C3%A1veis-de-Ambiente-de-Programas-para-o-AppImage)
 - 📜 [Como Contribuir Com a Wiki do ArchAppImage](https://github.com/LinuxDicasPro/ArchAppImage/wiki/Como-Contribuir-Com-a-Wiki-do-ArchAppImage)
 
