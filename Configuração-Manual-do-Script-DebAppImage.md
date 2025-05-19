@@ -1,4 +1,4 @@
-## 🧮 Script ArchAppImage
+## 🧮 Script DebAppImage
 
 O arquivo **`APP-DebAppImage`** em **`tools`**, pode ser configurado manualmente sem a
 interface de configuração. Para isso, você deve configurar as variáveis a seguir.
