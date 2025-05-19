@@ -1,3 +1,5 @@
+## 🧮 Script ArchAppImage
+
 O arquivo **`APP-ArchAppImage`** em **`tools`**, pode ser configurado manualmente sem a
 interface de configuração. Para isso, você deve configurar as variáveis a seguir.
 Mas, primeiro você deve fazer uma cópia do script antes de editar. 
@@ -105,25 +107,28 @@ você consegue isolar o ambiente e contornar todos os problemas garantindo o
 funcionamento correto do AppImage**. 
 
 ```bash
-use_apprun_type=0  # mode conteiner: 0 (junest) - 1 (bwrap) - 2 (proot) - 3 (bwrap_proot_fallback)
+use_apprun_type=0  # mode conteiner: 0 (junest) - 1 (bwrap_proot) - 2 (proot)
 ```
 
 Variável que só vai ser configurada se o modo de contêiner for configurado. Ele
 serve para definir qual AppRun vai ser usado:
   - **0** - Vai ser usado o AppRun com o utilitário **`junest`** com **proot**
    como fallback;
-  - **1** - Vai ser usado o AppRun com o comando **`bwrap`**;
-  - **2** - Vai ser usado o AppRun com o comando **`proot`**;
-  - **3** - Vai ser usado o AppRun com o comando **`bwrap`** com **proot** como fallback.
+  - **1** - Vai ser usado o AppRun com o comando **`bwrap`** com **proot** como fallback;
+  - **2** - Vai ser usado o AppRun com o comando **`proot`**.
+
+## 🎮 Suporte NVidia
 
 ```bash
-use_custom_apprun=    # optional
+enable_nvidia=0    # mode conteiner: 0 (false) or 1 (true)
 ```
 
-Aqui você pode configurar um **`AppRun`** customizado para o seu AppImage. O AppRun não
-segue um padrão universal e pode ser necessário uma intervenção manual para que o
-AppImage funcione corretamente. Essa configuração é justamente para apontar para um
-AppRun ajustado manualmente. 
+Essa configuração serve para ativar a detecção automática dos drivers da NVidia. 
+Também é uma opção que só vai ser configurada no modo conteiner. Entretanto, mesmo
+com essa opção ativada, a integração dos drivers da NVidia só será feita se a placa de
+vídeo for detectada e reconhecida pelo sistema. A integração será feita através de um
+**`bind`** das libs que serão copiadas e salvas em **`~/.local/share/ArchAppImage_Nvidia`**.
+Essa opção ativará também o suporte ao vulkan.
 
 ## 🧩 Auto Integração com o Sistema
 
@@ -188,7 +193,16 @@ o nome do contêiner será **`arch_exemplo_botstrap`**. É sempre recomendado é
 use um nome  customizado e ative o que você precisa para não poluir muito o
 contêiner definido por padrão.
 
-## 🎨 Arquivo Desktop e Ícone Personalizados
+## 🎨 AppRun, Arquivo Desktop e Ícone Personalizados
+
+```bash
+use_custom_apprun=    # optional
+```
+
+Aqui você pode configurar um **`AppRun`** customizado para o seu AppImage. O AppRun não
+segue um padrão universal e pode ser necessário uma intervenção manual para que o
+AppImage funcione corretamente. Essa configuração é justamente para apontar para um
+AppRun ajustado manualmente. 
 
 ```bash
 use_desktop_file=  # opcional - "$CWD/usr/share/applications/desktopfile.desktop"  
@@ -200,31 +214,6 @@ e um ícone manualmente ou se quiser usar um ícone ou um arquivo desktop difere
 do fornecido pelo pacote. Geralmente, a detecção desses arquivos é automática e se não
 for encontrado automaticamente, será gerado um arquivo desktop no lugar e baixado um
 ícone padrão alternativo.
-
-## 📂 Configurando um arquivo `junest-x86_64.tar.gz` localmente
-
-```bash
-use_local_junest_bootstrap=0  # 0 (false) ou 1 (true) - opcional  
-```
-
-Esse você vai usar se você tiver um arquivo **`junest-x86_64.tar.gz`** localmente e
-que deve estar no diretório **`tools`** junto ao script que vai gerar o AppImage.
-Assumindo que o projeto esteja no diretório **`~/ArchAppImage`** então o arquivo deverá
-estar em **`~/ArchAppImage/tools`**.
-
-```bash
-junest_link=  # opcional
-# junest_link="https://pub-a2af2344e8554f6c807bc3db355ae622.r2.dev/junest/junest-x86_64.tar.gz"
-# junest_link="https://github.com/ivan-hc/junest/releases/download/continuous/junest-x86_64.tar.gz"
-```
-
-Após ativar a opção para usar o **`junest-x86_64.tar.gz`** localmente, você pode usar
-um link para baixar o arquivo caso você não tenha um disponível. Isso pode ser útil
-para ganhar tempo para criar os ambientes para criar os AppImages mais rapidamente.
-
-> **Note que com o tempo, esse pacote ficará desatualizado e o script não tem opções
-para verificar isso. Para atualizá-lo, você deve remover o arquivo desatualizado
-para que o script possa baixar uma nova versão atualizada.**
 
 ## 🧰 Configurações Adicionais de Ferramentas Essenciais e de Compilação
 
@@ -345,8 +334,58 @@ bem sucedida, porque agora sim faz sentido a criação imediata do Appimage quan
 usuário executar o script, pois tudo estará funcionando perfeitamente.**
 
 ```bash
+use_uruntime=0      # 0 (type2runtime) - 1 (uruntime) - 2 (uruntime-dwarfs)
+```
+Aqui você seleciona a runtime que você quer usar. O recomendado e manter o padrão do
+projeto que é o **`type2runtime`** e que inclusive é baixado automaticamente se nenhuma
+runtime for especificada. Mas você pode usar uma alterantiva e até mesmo com
+suporte a **`dwarfs`**.
+
+```bash
 appimage_dest_dir=  # optional
 ```
 
 Finalmente o último parâmetro, que é para setar um local diferente para gerar o AppImage 
 que por padrão é o diretório atual do projeto.
+
+## 💫 Funções para Configurações Extras
+
+```bash
+function _extra_config
+{
+    return 0 # ADD EXTRA CONFIG
+}
+
+
+function _remove_others_bloatwares
+{
+    etc_remove="gcc makepkg.conf pacman"
+    bin_remove="gcc"
+    lib_remove="gcc"
+    share_remove="gcc"
+
+    declare -A remove_dirs=(
+        [etc]="$etc_remove"
+        [bin]="$bin_remove"
+        [lib]="$lib_remove"
+        [share]="$share_remove"
+    )
+
+    for dir in "${!remove_dirs[@]}"; do
+        for r in ${remove_dirs[$dir]}; do
+            rm -rvf "${appdir:?}/usr/$dir/$r"*
+        done
+    done
+}
+```
+
+O script pode ser alterado da forma que você quiser, afinal as configurações padrões
+nem sempre são o suficiente para o correto funcionamento do AppImage. Portanto, foi
+adicionados funções complementares para facilitar esses ajustes:
+- 📌 A função **`_extra_config`** foi feita para adicionar instruções extras para que o script
+seja alterado o mínimo possível, facilitando a adição de modificações necessárias
+para que o programa funcione corretamente.
+- 📌 Bloatwares posteriores também podem ser removidos usando as variáveis
+da função **`_remove_others_bloatwares`** que já estão aí pra isso.
+
+

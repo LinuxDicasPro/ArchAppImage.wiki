@@ -1,3 +1,5 @@
+## 🧮 Script Tarball2AppImage
+
 O arquivo **`APP-Tarball2AppImage`** em **`tools`**, pode ser configurado manualmente sem a 
 interface de configuração. Para isso, você deve configurar as variáveis a seguir. Mas,
 primeiro você deve fazer uma cópia do script antes de editar. 
